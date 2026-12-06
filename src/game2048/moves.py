@@ -47,3 +47,26 @@ def move_right(board):
         new_row = merge_row_right(row)
         new_board.append(new_row)
     return new_board
+
+def get_column(board, c):
+    return [board[r][c] for r in range(len(board))]
+
+def set_column(board, c, column):
+    for r in range(len(board)):
+        board[r][c] = column[r]
+
+def move_up(board):
+    new_board = [row[:] for row in board]
+    for c in range(len(board)):
+        column = get_column(board, c)
+        merged = merge_row_left(column)
+        set_column(new_board, c, merged)
+    return new_board
+
+def move_down(board):
+    new_board = [row[:] for row in board]
+    for c in range(len(board)):
+        column = get_column(board, c)
+        merged = merge_row_right(column)
+        set_column(new_board, c, merged)
+    return new_board
