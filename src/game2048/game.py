@@ -27,17 +27,24 @@ def player_move(board, key):
 
     return board
 
+def get_score(board):
+    score = 0
+    for row in board:
+        for i in row:
+            score += i
+    return score
+
 def main():
 
     board = new_board(size)
     spawn_tile(board)
     spawn_tile(board)
-
+    score = get_score(board)
     while True:
         print_board(board)
+        print(f"Your score: ", score)
         key = input("Choose your move [w/s/a/d]: ")
         new = player_move(board, key)
-        #print(new)
 
         if new == board:
             print("Wrong move, you can't do that")
@@ -45,10 +52,8 @@ def main():
 
         board = new
         spawn_tile(board)
-        print("------------")
-
-
-
+        score = get_score(board)
+        #print("------------")
 
 
 if __name__ == "__main__":
