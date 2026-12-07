@@ -6,7 +6,8 @@ size = 4
 
 def print_board(board):
     for row in board:
-        print(row)
+        print(" ".join(f"{x:>5}" if x != 0 else f"{'.':>5}" for x in row))
+    print()
 
 
 def player_move(board, key):
@@ -42,7 +43,7 @@ def main():
     score = get_score(board)
     while True:
         print_board(board)
-        print(f"Your score: ", score)
+        print("Your score: ", score)
         key = input("Choose your move [w/s/a/d]: ")
         new = player_move(board, key)
 

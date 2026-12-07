@@ -5,8 +5,6 @@ import random
 def new_board(size):
     return [[0] * size for i in range(size)]
 
-
-
 def spawn_tile(board):
     empty = []
     for r in range(len(board)):
