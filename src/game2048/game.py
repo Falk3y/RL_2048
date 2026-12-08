@@ -11,9 +11,8 @@ def print_board(board):
 
 
 def player_move(board, key):
-    allowed = {"w", "s", "a", "d"}
+    allowed = {"w", "s", "a", "d", "q"}
 
-    #move = input("Choose your move [w/s/a/d]: ")
     if key not in allowed:
         exit
 
@@ -43,8 +42,7 @@ def is_game_over(board):
     board_right = move_right(board)
 
     if board_up == board_down == board_left == board_right:
-        game_over = 1
-        return game_over
+        return True
 
 
 def main():
@@ -57,20 +55,22 @@ def main():
     while True:
         print_board(board)
         print("Your score: ", score)
-        key = input("Choose your move [w/s/a/d]: ")
+        key = input("Choose your move [w/s/a/d] or exit [q]: ")
+        if key == "q":
+            return
         print("")
         new = player_move(board, key)
 
         if new == board:
             print("Wrong move, you can't do that")
+            print("")
             continue
 
         board = new
         spawn_tile(board)
         score = get_score(board)
 
-        game_over = is_game_over(board)
-        if game_over == 1:
+        if is_game_over(board):
             print_board(board)
             print("The game is over, your score is: ", score)
             return
