@@ -3,6 +3,7 @@ from game2048.moves import move_left, move_right, move_down, move_up
 
 size = 4
 
+ALLOWED = {"w", "s", "a", "d"}
 
 def print_board(board):
     for row in board:
@@ -11,21 +12,18 @@ def print_board(board):
 
 
 def player_move(board, key):
-    allowed = {"w", "s", "a", "d", "q"}
-
-    if key not in allowed:
-        exit
 
     if key == "w":
-       board = move_up(board)
+        board, score = move_up(board)
     elif key == "s":
-        board = move_down(board)
+        board, score = move_down(board)
     elif key == "a":
-        board = move_left(board)
+        board, score = move_left(board)
     elif key == "d":
-        board = move_right(board)
+        board, score = move_right(board)
 
-    return board
+    return board, score
+
 
 def get_score(board):
     score = 0
@@ -46,20 +44,25 @@ def is_game_over(board):
 
 
 def main():
-
     board = new_board(size)
     spawn_tile(board)
     spawn_tile(board)
-    score = get_score(board)
-
+    score = 0
+    
     while True:
+
         print_board(board)
         print("Your score: ", score)
         key = input("Choose your move [w/s/a/d] or exit [q]: ")
+
         if key == "q":
             return
         print("")
-        new = player_move(board, key)
+        if key not in ALLOWED:
+            print("Wrong move, try again.")
+            continue
+
+        new, new_score = player_move(board, key)
 
         if new == board:
             print("Wrong move, you can't do that")
@@ -68,7 +71,7 @@ def main():
 
         board = new
         spawn_tile(board)
-        score = get_score(board)
+        score += new_score
 
         if is_game_over(board):
             print_board(board)
