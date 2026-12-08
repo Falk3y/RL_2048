@@ -35,16 +35,30 @@ def get_score(board):
             score += i
     return score
 
+def is_game_over(board):
+    
+    board_up = move_up(board)
+    board_down = move_down(board)
+    board_left = move_left(board)
+    board_right = move_right(board)
+
+    if board_up == board_down == board_left == board_right:
+        game_over = 1
+        return game_over
+
+
 def main():
 
     board = new_board(size)
     spawn_tile(board)
     spawn_tile(board)
     score = get_score(board)
+
     while True:
         print_board(board)
         print("Your score: ", score)
         key = input("Choose your move [w/s/a/d]: ")
+        print("")
         new = player_move(board, key)
 
         if new == board:
@@ -54,7 +68,12 @@ def main():
         board = new
         spawn_tile(board)
         score = get_score(board)
-        #print("------------")
+
+        game_over = is_game_over(board)
+        if game_over == 1:
+            print_board(board)
+            print("The game is over, your score is: ", score)
+            return
 
 
 if __name__ == "__main__":
