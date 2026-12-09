@@ -5,6 +5,7 @@ from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_til
 from game2048.board import new_board, spawn_tile
 from game2048.agents import random_agent, play_game
 
+
 def calculate_mean(values):
     sum = 0
     for i in range(len(values)):
