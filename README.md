@@ -11,6 +11,7 @@ Greedy agent game:
     Moves:  253
 ```
 **Random agent** purely guesses one of the legal moves util game is over.
+
 **Greedy agent** calculates which move give him the biggest amount of points. While there are more then one "best move" it randomly draws one of the best moves.
 
 
