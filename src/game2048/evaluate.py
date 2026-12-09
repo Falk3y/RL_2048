@@ -9,15 +9,14 @@ def calculate_mean(values):
     sum = 0
     for i in range(len(values)):
         sum += values[i]
-        print(sum)
     mean = sum / len(values)
     return mean
 
 def get_max(values):
     max = values[0]
-    for i in range(len(values) - 1):
-        if values[i+1] > values[i]:
-            max = values[i+1]
+    for i in values:
+        if i > max:
+            max = i
     return max
 
 
@@ -39,10 +38,22 @@ def evaluate(agent, iterations):
         "games": iterations,
         "avg_score": calculate_mean(scores),
         "max_score": get_max(scores),
-        "avg_moves": calculate_mean(move),
+        "avg_moves": calculate_mean(moves),
         "time": elapsed,
+        "time_per_game": elapsed / iterations,
     }
 
 
 def print_report(name, stats):
-    ...
+    
+    print(f"{name} stats")
+    print("Iterations: ",stats["games"])
+    print("Avg score: ", stats["avg_score"])
+    print("Max score: ", stats["max_score"])
+    print("Avg moves: ", stats["avg_moves"])
+    print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
+
+
+if __name__ == "__main__":
+    stats = evaluate(random_agent, 1000)
+    print_report("Random agent", stats)
