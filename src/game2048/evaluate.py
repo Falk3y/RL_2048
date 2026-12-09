@@ -3,7 +3,7 @@ from collections import Counter
 
 from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
 from game2048.board import new_board, spawn_tile
-from game2048.agents import random_agent, greedy_agent, play_game
+from game2048.agents import random_agent, greedy_agent, priority_agent, play_game
 
 
 def calculate_mean(values):
@@ -63,3 +63,6 @@ if __name__ == "__main__":
 
     stats = evaluate(greedy_agent, 1000)
     print_report("Greedy agent", stats)
+
+    stats = evaluate(priority_agent, 1000)
+    print_report("Priority agent", stats)

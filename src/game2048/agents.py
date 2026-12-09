@@ -21,6 +21,14 @@ def greedy_agent(board):
     return random.choice(best_moves)
 
 
+def priority_agent(board):
+    priority_list = ["down", "left", "right", "up"]
+    legal = legal_moves(board)
+    for direction in priority_list:
+        if direction in legal:
+            return direction
+
+
 def play_game(agent):
 
     board = new_board(SIZE)
@@ -59,6 +67,12 @@ if __name__ == "__main__":
 
     print("Greedy agent game:")
     score, highest_tile, moves = play_game(greedy_agent)
+    print("Score: ", score)
+    print("Highest tile: ", highest_tile)
+    print("Moves: ", moves)
+
+    print("Priority agent game:")
+    score, highest_tile, moves = play_game(priority_agent)
     print("Score: ", score)
     print("Highest tile: ", highest_tile)
     print("Moves: ", moves)
