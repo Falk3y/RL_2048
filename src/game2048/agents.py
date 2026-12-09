@@ -5,8 +5,20 @@ from game2048.board import new_board, spawn_tile
 
 def random_agent(board):
     legal_moves_list = legal_moves(board)
-    direction = random.choice(legal_moves_list)
-    return direction
+    return random.choice(legal_moves_list)
+
+
+def greedy_agent(board):
+    best_moves = []
+    best_score = -1
+    for direction in legal_moves(board):
+        _, gained = move(board, direction)
+        if gained > best_score:
+            best_score = gained
+            best_moves = [direction]
+        elif gained == best_score:
+            best_moves.append(direction)
+    return random.choice(best_moves)
 
 
 def play_game(agent):
@@ -39,7 +51,14 @@ def play_game(agent):
 
 
 if __name__ == "__main__":
+    print("Random agent game:")
     score, highest_tile, moves = play_game(random_agent)
+    print("Score: ", score)
+    print("Highest tile: ", highest_tile)
+    print("Moves: ", moves)
+
+    print("Greedy agent game:")
+    score, highest_tile, moves = play_game(greedy_agent)
     print("Score: ", score)
     print("Highest tile: ", highest_tile)
     print("Moves: ", moves)

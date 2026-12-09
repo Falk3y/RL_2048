@@ -42,6 +42,7 @@ def evaluate(agent, iterations):
         "avg_moves": calculate_mean(moves),
         "time": elapsed,
         "time_per_game": elapsed / iterations,
+        "max_tile": get_max(highest_tiles),
     }
 
 
@@ -52,6 +53,7 @@ def print_report(name, stats):
     print("Avg score: ", stats["avg_score"])
     print("Max score: ", stats["max_score"])
     print("Avg moves: ", stats["avg_moves"])
+    print("Max tile: ", stats["max_tile"])
     print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
 
 
