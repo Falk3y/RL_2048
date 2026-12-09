@@ -18,7 +18,8 @@ def move(board, direction):
 def legal_moves(board):
     legal = []
     for direction in MOVES:
-        new_board = move(board, direction)
+        #new_board = move(board, direction)
+        new_board, _ = move(board, direction)   # tuple unpacking !!!
         if new_board != board:
             legal.append(direction)
     return legal
