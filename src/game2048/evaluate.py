@@ -3,7 +3,34 @@ from collections import Counter
 
 from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
 from game2048.board import new_board, spawn_tile
-from game2048.agents.agents import random_agent, greedy_agent, priority_agent, play_game
+
+
+def play_game(agent):
+
+    board = new_board(SIZE)
+    spawn_tile(board)
+    spawn_tile(board)
+    score = 0
+    moves = 0
+
+    while True:
+        legal = legal_moves(board)
+        if not legal:
+             break
+        
+        direction = agent(board)
+        assert direction in legal, f"Agent returned illegal move: {direction}"
+        
+        new, gained = move(board, direction)
+
+        board = new
+        spawn_tile(board)
+        score += gained
+        moves += 1
+        if is_game_over(board):
+            break
+    
+    return score, get_highest_tile(board), moves
 
 
 def calculate_mean(values):
@@ -56,7 +83,7 @@ def print_report(name, stats):
     print("Max tile: ", stats["max_tile"])
     print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
 
-
+'''
 if __name__ == "__main__":
     stats = evaluate(random_agent, 1000)
     print_report("Random agent", stats)
@@ -66,3 +93,4 @@ if __name__ == "__main__":
 
     stats = evaluate(priority_agent, 1000)
     print_report("Priority agent", stats)
+'''

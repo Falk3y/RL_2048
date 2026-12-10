@@ -1,6 +1,7 @@
 import random
 from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
 from game2048.board import new_board, spawn_tile
+from game2048.evaluate import play_game
 
 
 def random_agent(board):
@@ -29,32 +30,7 @@ def priority_agent(board):
             return direction
 
 
-def play_game(agent):
 
-    board = new_board(SIZE)
-    spawn_tile(board)
-    spawn_tile(board)
-    score = 0
-    moves = 0
-
-    while True:
-        legal = legal_moves(board)
-        if not legal:
-             break
-        
-        direction = agent(board)
-        assert direction in legal, f"Agent returned illegal move: {direction}"
-        
-        new, gained = move(board, direction)
-
-        board = new
-        spawn_tile(board)
-        score += gained
-        moves += 1
-        if is_game_over(board):
-            break
-    
-    return score, get_highest_tile(board), moves
 
 
 if __name__ == "__main__":
