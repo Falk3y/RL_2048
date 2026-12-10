@@ -48,6 +48,10 @@ class Game2048Env:
         return self._get_state(), reward, self.done
 
 
+def state_to_key(board):
+    return tuple(tuple(row) for row in board)
+
+
 if __name__ == "__main__":
     import random
 
