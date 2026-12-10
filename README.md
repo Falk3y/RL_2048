@@ -49,3 +49,28 @@ Now after finishing the basic game logic and 3 agents to measure different appro
 
 For me at the moment (9.12.2026r.) it is something quite new so this is when I will hopefully get a brieth understanding of the topic.
 
+First important think was to create enviroment class as "gym". Then before creating Q-learning I checked possible states for each interesting board size.
+Here is the output of the test located in /tests/state.py:
+```
+2x2 | after     10 games:        33 different states
+2x2 | after    100 games:       151 different states
+2x2 | after   1000 games:       282 different states
+2x2 | after  10000 games:       372 different states
+
+3x3 | after     10 games:       302 different states
+3x3 | after    100 games:      2966 different states
+3x3 | after   1000 games:     25328 different states
+3x3 | after  10000 games:    162904 different states
+
+4x4 | after     10 games:      1378 different states
+4x4 | after    100 games:     11639 different states
+4x4 | after   1000 games:    116757 different states
+4x4 | after  10000 games:   1129597 different states
+```
+
+The output of the test shows that Q board for 2x2 game will have about 1500 entries (372*4).
+
+From the test output we can see that possible states for 4x4 board grows lineary.
+Between the 10000 and 1000 games we got 1 012 840 new states for 9000 games which gives about 112 new states per game. Considering values from table random agent does about 120 moves per game on 4x4 board, so about 93% of the states in new game are new.
+
+Thats why I will start of Q-learning for 2x2 board, and then try 3x3
