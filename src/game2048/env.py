@@ -59,7 +59,7 @@ if __name__ == "__main__":
         state, reward, done = env.step(action)
 
     print("score:", env.score)
-    print("końcowa plansza:", state)
+    print("Final board:", state)
 
         
 

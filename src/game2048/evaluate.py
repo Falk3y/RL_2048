@@ -3,10 +3,21 @@ from collections import Counter
 
 from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
 from game2048.board import new_board, spawn_tile
+from game2048.env import Game2048Env, ACTIONS
 
+def play_game(agent, size=SIZE):
+    env = Game2048Env(size = size)
+    state = env.reset()
+    done = False
+    moves = 0
+    while not done:
+        direction = agent(state)
+        action = ACTIONS.index(direction)
+        state, reward, done = env.step(action)
+        moves += 1
 
-def play_game(agent):
-
+    return env.score, get_highest_tile(state), moves
+'''
     board = new_board(SIZE)
     spawn_tile(board)
     spawn_tile(board)
@@ -31,7 +42,7 @@ def play_game(agent):
             break
     
     return score, get_highest_tile(board), moves
-
+'''
 
 def calculate_mean(values):
     sum = 0
