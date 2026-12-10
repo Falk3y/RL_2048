@@ -38,7 +38,6 @@ def play_game(agent):
     moves = 0
 
     while True:
-    #while not is_game_over(board):
         legal = legal_moves(board)
         if not legal:
              break
