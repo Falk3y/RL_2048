@@ -45,7 +45,7 @@ class QAgent:
             return random.choice(legal_actions)
         return self.best_action(state, legal_actions)
 
-    def decay_exploration(self, decay=0.999, minimum=0.05):
+    def decay_exploration(self, decay=0.9999, minimum=0.05):
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
 
         
