@@ -105,3 +105,26 @@ Priority agent stats
     Max tile:  16
     Evaluation time: 0.79 s, which gives 0.08 ms per game.
 ```
+
+```
+episode   1000 | Average score (last 1000):     20.4 | epsilon: 0.905 | Q Entries: 513
+episode   2000 | Average score (last 1000):     22.8 | epsilon: 0.819 | Q Entries: 588
+episode   3000 | Average score (last 1000):     23.5 | epsilon: 0.741 | Q Entries: 610
+episode   4000 | Average score (last 1000):     26.8 | epsilon: 0.670 | Q Entries: 646
+episode   5000 | Average score (last 1000):     27.6 | epsilon: 0.607 | Q Entries: 673
+episode   6000 | Average score (last 1000):     29.8 | epsilon: 0.549 | Q Entries: 700
+episode   7000 | Average score (last 1000):     31.4 | epsilon: 0.497 | Q Entries: 713
+episode   8000 | Average score (last 1000):     34.1 | epsilon: 0.449 | Q Entries: 721
+episode   9000 | Average score (last 1000):     37.2 | epsilon: 0.407 | Q Entries: 735
+episode  10000 | Average score (last 1000):     37.9 | epsilon: 0.368 | Q Entries: 744
+episode  11000 | Average score (last 1000):     40.9 | epsilon: 0.333 | Q Entries: 758
+episode  12000 | Average score (last 1000):     42.1 | epsilon: 0.301 | Q Entries: 773
+episode  13000 | Average score (last 1000):     42.7 | epsilon: 0.273 | Q Entries: 779
+episode  14000 | Average score (last 1000):     44.6 | epsilon: 0.247 | Q Entries: 785
+episode  15000 | Average score (last 1000):     46.3 | epsilon: 0.223 | Q Entries: 797
+episode  16000 | Average score (last 1000):     48.5 | epsilon: 0.202 | Q Entries: 799
+episode  17000 | Average score (last 1000):     50.4 | epsilon: 0.183 | Q Entries: 803
+episode  18000 | Average score (last 1000):     50.4 | epsilon: 0.165 | Q Entries: 806
+episode  19000 | Average score (last 1000):     50.9 | epsilon: 0.150 | Q Entries: 810
+episode  20000 | Average score (last 1000):     53.4 | epsilon: 0.135 | Q Entries: 813
+```
