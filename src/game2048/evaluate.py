@@ -17,32 +17,6 @@ def play_game(agent, size=SIZE):
         moves += 1
 
     return env.score, get_highest_tile(state), moves
-'''
-    board = new_board(SIZE)
-    spawn_tile(board)
-    spawn_tile(board)
-    score = 0
-    moves = 0
-
-    while True:
-        legal = legal_moves(board)
-        if not legal:
-             break
-        
-        direction = agent(board)
-        assert direction in legal, f"Agent returned illegal move: {direction}"
-        
-        new, gained = move(board, direction)
-
-        board = new
-        spawn_tile(board)
-        score += gained
-        moves += 1
-        if is_game_over(board):
-            break
-    
-    return score, get_highest_tile(board), moves
-'''
 
 def calculate_mean(values):
     sum = 0

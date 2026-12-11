@@ -79,4 +79,29 @@ Q(s,a) -> key = (state_to_key(board), action)
 
 Created the Q-learning algorithm and implemented decay_exploration mechanism that lowers the exploration_rate.
 
-Assuming decay of 0.999 and the minimum of 0.05, the decay from 1 to 0.05 will take around 3000 games. Before agent behaves almost like random agent learning from randominess and after aprox 3000 games it bases on his gained knowledge
+Assuming decay of 0.999 and the minimum of 0.05, the decay from 1 to 0.05 will take around 3000 games. Before agent behaves almost like random agent learning from randominess and after aprox 3000 games it bases on his gained knowledge.
+
+Now it is time to test the implemented Q-learning algotyhm on 2x2 board. First thing to do is to check out previous agents results form 2x2 board to have a valid comparision to our trained model.
+```
+Random agent stats
+    Iterations:  10000
+    Avg score:  19.5996
+    Max score:  124
+    Avg moves:  5.5957
+    Max tile:  32
+    Evaluation time: 0.65 s, which gives 0.07 ms per game.
+Greedy agent stats
+    Iterations:  10000
+    Avg score:  23.912
+    Max score:  132
+    Avg moves:  6.2445
+    Max tile:  32
+    Evaluation time: 0.87 s, which gives 0.09 ms per game.
+Priority agent stats
+    Iterations:  10000
+    Avg score:  26.606
+    Max score:  68
+    Avg moves:  6.7259
+    Max tile:  16
+    Evaluation time: 0.79 s, which gives 0.08 ms per game.
+```
