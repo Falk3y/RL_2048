@@ -76,3 +76,7 @@ Between the 10000 and 1000 games we got 1 012 840 new states for 9000 games whic
 Thats why I will start of Q-learning for 2x2 board, and then try 3x3
 
 Q(s,a) -> key = (state_to_key(board), action)
+
+Created the Q-learning algorithm and implemented decay_exploration mechanism that lowers the exploration_rate.
+
+Assuming decay of 0.999 and the minimum of 0.05, the decay from 1 to 0.05 will take around 3000 games. Before agent behaves almost like random agent learning from randominess and after aprox 3000 games it bases on his gained knowledge
