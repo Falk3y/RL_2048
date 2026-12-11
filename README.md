@@ -74,3 +74,5 @@ From the test output we can see that possible states for 4x4 board grows lineary
 Between the 10000 and 1000 games we got 1 012 840 new states for 9000 games which gives about 112 new states per game. Considering values from table random agent does about 120 moves per game on 4x4 board, so about 93% of the states in new game are new.
 
 Thats why I will start of Q-learning for 2x2 board, and then try 3x3
+
+Q(s,a) -> key = (state_to_key(board), action)
