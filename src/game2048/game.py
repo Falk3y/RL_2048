@@ -1,7 +1,7 @@
 from game2048.board import new_board, spawn_tile
 from game2048.moves import move_left, move_right, move_down, move_up
 
-SIZE = 4
+SIZE = 2
 
 MOVES = {
     "up": move_up,

@@ -5,7 +5,7 @@ from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_til
 from game2048.board import new_board, spawn_tile
 from game2048.env import Game2048Env, ACTIONS
 
-def play_game(agent, size=SIZE):
+def play_game(agent, size= SIZE):
     env = Game2048Env(size = size)
     state = env.reset()
     done = False

@@ -107,24 +107,35 @@ Priority agent stats
 ```
 
 ```
-episode   1000 | Average score (last 1000):     20.4 | epsilon: 0.905 | Q Entries: 513
-episode   2000 | Average score (last 1000):     22.8 | epsilon: 0.819 | Q Entries: 588
-episode   3000 | Average score (last 1000):     23.5 | epsilon: 0.741 | Q Entries: 610
-episode   4000 | Average score (last 1000):     26.8 | epsilon: 0.670 | Q Entries: 646
-episode   5000 | Average score (last 1000):     27.6 | epsilon: 0.607 | Q Entries: 673
-episode   6000 | Average score (last 1000):     29.8 | epsilon: 0.549 | Q Entries: 700
-episode   7000 | Average score (last 1000):     31.4 | epsilon: 0.497 | Q Entries: 713
-episode   8000 | Average score (last 1000):     34.1 | epsilon: 0.449 | Q Entries: 721
-episode   9000 | Average score (last 1000):     37.2 | epsilon: 0.407 | Q Entries: 735
-episode  10000 | Average score (last 1000):     37.9 | epsilon: 0.368 | Q Entries: 744
-episode  11000 | Average score (last 1000):     40.9 | epsilon: 0.333 | Q Entries: 758
-episode  12000 | Average score (last 1000):     42.1 | epsilon: 0.301 | Q Entries: 773
-episode  13000 | Average score (last 1000):     42.7 | epsilon: 0.273 | Q Entries: 779
-episode  14000 | Average score (last 1000):     44.6 | epsilon: 0.247 | Q Entries: 785
-episode  15000 | Average score (last 1000):     46.3 | epsilon: 0.223 | Q Entries: 797
-episode  16000 | Average score (last 1000):     48.5 | epsilon: 0.202 | Q Entries: 799
-episode  17000 | Average score (last 1000):     50.4 | epsilon: 0.183 | Q Entries: 803
-episode  18000 | Average score (last 1000):     50.4 | epsilon: 0.165 | Q Entries: 806
-episode  19000 | Average score (last 1000):     50.9 | epsilon: 0.150 | Q Entries: 810
-episode  20000 | Average score (last 1000):     53.4 | epsilon: 0.135 | Q Entries: 813
+episode   1000 | Average score (last 1000):     28.0 | epsilon: 0.368 | Q Entries: 531
+episode   2000 | Average score (last 1000):     44.7 | epsilon: 0.135 | Q Entries: 599
+episode   3000 | Average score (last 1000):     52.5 | epsilon: 0.050 | Q Entries: 625
+episode   4000 | Average score (last 1000):     56.2 | epsilon: 0.050 | Q Entries: 634
+episode   5000 | Average score (last 1000):     56.1 | epsilon: 0.050 | Q Entries: 644
+episode   6000 | Average score (last 1000):     55.0 | epsilon: 0.050 | Q Entries: 651
+episode   7000 | Average score (last 1000):     56.2 | epsilon: 0.050 | Q Entries: 656
+episode   8000 | Average score (last 1000):     55.8 | epsilon: 0.050 | Q Entries: 664
+episode   9000 | Average score (last 1000):     56.1 | epsilon: 0.050 | Q Entries: 674
+episode  10000 | Average score (last 1000):     56.7 | epsilon: 0.050 | Q Entries: 677
+episode  11000 | Average score (last 1000):     56.6 | epsilon: 0.050 | Q Entries: 682
+episode  12000 | Average score (last 1000):     57.2 | epsilon: 0.050 | Q Entries: 684
+episode  13000 | Average score (last 1000):     57.9 | epsilon: 0.050 | Q Entries: 690
+episode  14000 | Average score (last 1000):     58.9 | epsilon: 0.050 | Q Entries: 696
+episode  15000 | Average score (last 1000):     57.7 | epsilon: 0.050 | Q Entries: 698
+episode  16000 | Average score (last 1000):     58.8 | epsilon: 0.050 | Q Entries: 701
+episode  17000 | Average score (last 1000):     58.8 | epsilon: 0.050 | Q Entries: 710
+episode  18000 | Average score (last 1000):     59.0 | epsilon: 0.050 | Q Entries: 711
+episode  19000 | Average score (last 1000):     60.4 | epsilon: 0.050 | Q Entries: 716
+episode  20000 | Average score (last 1000):     58.9 | epsilon: 0.050 | Q Entries: 721
 ```
+
+After my personal games on 2x2 board I observedthat on this board size the blocking aspect is randominess of spawning 4 instead of 2 so considering 90% chance of spawning 2 even when we (or agent) do perfect moves we end up in the cap of 64 points in 90% of games what can be shown be the game state:
+```
+Choose your move [w/s/a/d] or exit [q]: w
+
+    8     4
+   16     2
+
+The game is over, your score is:  64
+```
+To go higher in points we have to be lucky and receive at this point 4 instead of 2 and our score goes instantly to 128 points.
