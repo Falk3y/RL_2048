@@ -139,3 +139,30 @@ Choose your move [w/s/a/d] or exit [q]: w
 The game is over, your score is:  64
 ```
 To go higher in points we have to be lucky and receive at this point 4 instead of 2 and our score goes instantly to 128 points.
+
+Thats why I pivoted to testing on 3x3 board. After first tests for 1 000 000 games this is what I observed:
+- After 1 mln games the Q Entries table stopeed at abount 2,6 mln entries and started slowing down.
+- With epison 0.1 we got stuck on 300 points average, which is pretty bad considering these are the results for our classic agents:
+```
+Random agent stats
+    Iterations:  10000
+    Avg score:  179.7468
+    Max score:  548
+    Avg moves:  30.5746
+    Max tile:  64
+    Evaluation time: 5.85 s, which gives 0.58 ms per game.
+Greedy agent stats
+    Iterations:  10000
+    Avg score:  245.2612
+    Max score:  984
+    Avg moves:  36.8539
+    Max tile:  128
+    Evaluation time: 8.62 s, which gives 0.86 ms per game.
+Priority agent stats
+    Iterations:  10000
+    Avg score:  333.0876
+    Max score:  1228
+    Avg moves:  46.0728
+    Max tile:  128
+    Evaluation time: 8.84 s, which gives 0.88 ms per game.
+```
