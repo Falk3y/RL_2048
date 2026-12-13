@@ -48,8 +48,6 @@ class QAgent:
     def decay_exploration(self, decay=0.99999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
 
-        
-
 
 if __name__ == "__main__":
     agent = QAgent()
