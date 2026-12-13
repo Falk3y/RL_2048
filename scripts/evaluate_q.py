@@ -27,18 +27,26 @@ def measure_coverage(agent, size, n_games=1000):
 
 if __name__ == "__main__":
 
-    agent = QAgent.load("results/q_3x3_g095_visits_3M.pkl")
+    agent = QAgent.load("results/q_3x3_g095_visits_5M.pkl")
     print("Loaded Q table, entries:", len(agent.Q))
-    q_policy = make_greedy_policy(agent)
+    q_policy_5M = make_greedy_policy(agent)
+
+    q_policy_3M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_3M.pkl"))
+
+    q_policy_1M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits.pkl"))
+    q_policy_7M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_7M.pkl"))
 
     agents = {
-        "Random": random_agent,
-        "Greedy": greedy_agent,
+#        "Random": random_agent,
+#        "Greedy": greedy_agent,
         "Priority": priority_agent,
-        "Q-agent": q_policy,
+        "Q-agent-1M": q_policy_1M,
+        "Q-agent-3M": q_policy_3M,
+        "Q-agent-5M": q_policy_5M,
+        "Q-agent-7M": q_policy_7M,
     }
     for name, a in agents.items():
         print_report(name, evaluate(a, N_GAMES))
         print()
 
-    print(f"Coverage: {measure_coverage(agent, SIZE):.1%}")
+    #print(f"Coverage: {measure_coverage(agent, SIZE):.1%}")

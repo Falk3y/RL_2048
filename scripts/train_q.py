@@ -1,6 +1,7 @@
 from game2048.env import Game2048Env
 from game2048.agents.q_learning import QAgent
 import matplotlib.pyplot as plt
+import time
 
 def train(agent, env , n_episodes, log_every = 1000):
     scores = []
@@ -59,7 +60,10 @@ if __name__ == "__main__":
     agent.save("results/q_3x3_g095_visits.pkl")
 """
 if __name__ == "__main__":
-    agent = QAgent.load("results/q_3x3_g095_visits.pkl")
+    start = time.perf_counter()
+    agent = QAgent.load("results/q_3x3_g095_visits_7M.pkl")
     env = Game2048Env(size=3)
-    train(agent, env, n_episodes=2_000_000)
-    agent.save("results/q_3x3_g095_visits_3M.pkl")
+    train(agent, env, n_episodes=3_000_000)
+    agent.save("results/q_3x3_g095_visits_10M.pkl")
+    elapsed = time.perf_counter() - start
+    print(f"Training time {elapsed*3600:.2f} h")

@@ -5,6 +5,7 @@ from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_til
 from game2048.board import new_board, spawn_tile
 from game2048.env import Game2048Env, ACTIONS
 
+
 def play_game(agent, size= SIZE):
     env = Game2048Env(size = size)
     state = env.reset()
@@ -18,12 +19,14 @@ def play_game(agent, size= SIZE):
 
     return env.score, get_highest_tile(state), moves
 
+
 def calculate_mean(values):
     sum = 0
     for i in range(len(values)):
         sum += values[i]
     mean = sum / len(values)
     return mean
+
 
 def get_max(values):
     max = values[0]
@@ -37,13 +40,15 @@ def evaluate(agent, iterations):
     scores = []
     highest_tiles = []
     moves = []
-
+    number_of_128 = 0
     start = time.perf_counter()
 
     for i in range(iterations):
         score, highest_tile, move = play_game(agent)
         scores.append(score)
         highest_tiles.append(highest_tile)
+        if highest_tile == 128:
+            number_of_128 += 1
         moves.append(move)
     elapsed = time.perf_counter() - start
 
@@ -55,6 +60,7 @@ def evaluate(agent, iterations):
         "time": elapsed,
         "time_per_game": elapsed / iterations,
         "max_tile": get_max(highest_tiles),
+        "Percent of 128": number_of_128 / iterations * 100,
     }
 
 
@@ -66,7 +72,9 @@ def print_report(name, stats):
     print("Max score: ", stats["max_score"])
     print("Avg moves: ", stats["avg_moves"])
     print("Max tile: ", stats["max_tile"])
+    print(f"Percentage of 128: {stats["Percent of 128"]:.2f}%"), 
     print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
+
 
 '''
 if __name__ == "__main__":

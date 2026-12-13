@@ -369,4 +369,87 @@ Next steps are:
 - With growing number of tests and models - I need to create a better way of storing models, evaluations and charts,
 - Change play_game to get rid of make_greedy_policy().
 
-With maximized value for QAgent
+After 5 milion games training Q entries got to 4,53 milion. Here are the results:
+```
+Loaded Q table, entries: 4534959
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  333.2864
+Max score:  1176
+Avg moves:  46.1221
+Max tile:  128
+Evaluation time: 8.99 s, which gives 0.90 ms per game.
+
+Q-agent-3M stats on 3x3 board:
+Iterations:  10000
+Avg score:  514.5824
+Max score:  1136
+Avg moves:  59.9046
+Max tile:  128
+Evaluation time: 23.80 s, which gives 2.38 ms per game.
+
+Q-agent-5M stats on 3x3 board:
+Iterations:  10000
+Avg score:  593.9676
+Max score:  1232
+Avg moves:  65.6089
+Max tile:  128
+Evaluation time: 26.29 s, which gives 2.63 ms per game.
+```
+
+We can see another 15% increase in avg score 5 milion games plk files with 4,5 milion entries is already 208 MB.
+
+It's already very interesting observing how increasing amount of training games affect the stats and I wonder where the ceiling is. I will now start another 2 milion games training and I hope we will already see the bigger slow, or finally achievieng 256 tile.
+
+525 Avg score start training and 4534959 Q-entries
+
+For 7 milion games we have 5139023 Q-entries.
+Here are new another evaluation:
+```
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  333.5088
+Max score:  1276
+Avg moves:  46.1914
+Max tile:  128
+Percentage of 128:  0.86 %
+Evaluation time: 9.01 s, which gives 0.90 ms per game.
+
+Q-agent-1M stats on 3x3 board:
+Iterations:  10000
+Avg score:  426.9324
+Max score:  984
+Avg moves:  53.4409
+Max tile:  128
+Percentage of 128:  5.05%
+Evaluation time: 20.95 s, which gives 2.09 ms per game.
+
+Q-agent-3M stats on 3x3 board:
+Iterations:  10000
+Avg score:  517.3984
+Max score:  1200
+Avg moves:  60.127
+Max tile:  128
+Percentage of 128:  19.33%
+Evaluation time: 23.74 s, which gives 2.37 ms per game.
+
+Q-agent-5M stats on 3x3 board:
+Iterations:  10000
+Avg score:  586.932
+Max score:  1204
+Avg moves:  65.086
+Max tile:  128
+Percentage of 128:  32.01%
+Evaluation time: 25.76 s, which gives 2.58 ms per game.
+
+Q-agent-7M stats on 3x3 board:
+Iterations:  10000
+Avg score:  651.5448
+Max score:  1252
+Avg moves:  69.7323
+Max tile:  128
+Percentage of 128:  43.17 %
+Evaluation time: 27.75 s, which gives 2.78 ms per game.
+```
+
+We can see that the stats are still growing. Let's start another training to 10 milion games.
