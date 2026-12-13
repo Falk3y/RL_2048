@@ -25,8 +25,6 @@ def train(agent, env , n_episodes, log_every = 1000):
         agent.decay_exploration()
         scores.append(env.score)
 
-
-        
         if episode % log_every == 0:
             recent = scores[-log_every:]
             avg = sum(recent) / len(recent)
@@ -38,6 +36,9 @@ def train(agent, env , n_episodes, log_every = 1000):
                 f"episode {episode:>6} | Average score (last {log_every}): {avg:8.1f} "
                 f"| epsilon: {agent.exploration_rate:.3f} | Q Entries: {len(agent.Q)}"
             )
+    agent.save("results/q_3x3.plk")
+    
+    """
     plt.xlabel("Episodes")
     plt.ylabel("Q entries")
     plt.subplot(2, 1, 1)
@@ -48,11 +49,11 @@ def train(agent, env , n_episodes, log_every = 1000):
     plt.subplot(2, 1, 2)
     plt.plot(episodes, avgscores)
     plt.show()
-
+    """
     return scores
 
 
 if __name__ == "__main__":
     env = Game2048Env(size=3)
     agent = QAgent(learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0)
-    train(agent, env, n_episodes=1000_000)
+    train(agent, env, n_episodes=10_000)

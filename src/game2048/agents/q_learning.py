@@ -2,8 +2,8 @@ import random
 import pickle
 from pathlib import Path
 from collections import defaultdict
-from game2048.env import state_to_key #Game2048Env, ACTIONS
-
+from game2048.env import state_to_key, Game2048Env, ACTIONS
+from game2048.game import legal_moves
 
 class QAgent:
     def __init__(self, learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0):
@@ -69,19 +69,28 @@ class QAgent:
         agent = cls(
             learning_rate=data["learning_rate"],
             discount_factor=data["discount_factor"],
-            exploration_rate=data["exploration_ratee"],
+            exploration_rate=data["exploration_rate"],
         )
         agent.Q.update(data["Q"])
         return agent
 
+def make_greedy_policy(q_agent):
+    def policy(board):
+        legal = [i for i, d in enumerate(ACTIONS) if d in legal_moves(board)]
+        return ACTIONS[q_agent.best_action(board, legal)]
+    return policy
+
+
 if __name__ == "__main__":
-    agent = QAgent()
-    board = [[2, 0], [0, 2]]
-    key = state_to_key(board)
+    agent = QAgent(discount_factor=0.99, exploration_rate=0.3)
+    agent.Q[(state_to_key([[2, 0], [0, 2]]), 1)] = 3.5
+    agent.Q[(state_to_key([[4, 2], [0, 0]]), 3)] = -1.25
 
-    print([agent.best_action(board, [0, 1, 2, 3]) for _ in range(10)])
+    agent.save("results/test_q.pkl")
+    loaded = QAgent.load("results/test_q.pkl")
 
-    agent.Q[(key, 0)] = 5.0
-    agent.Q[(key, 2)] = 1.0
-    print(agent.best_action(board, [0, 1, 2, 3]))
-    print(agent.best_action(board, [1, 2, 3]))      
+    assert loaded.Q == agent.Q
+    assert loaded.discount_factor == 0.99
+    assert loaded.exploration_rate == 0.3
+    assert loaded.get_q([[2, 0], [0, 2]], 1) == 3.5
+    print("read/write OK") 
