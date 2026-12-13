@@ -247,4 +247,11 @@ Max tile:  128
 Evaluation time: 16.70 s, which gives 1.67 ms per game.
 ```
 
-After 1 milion training games our q-agent is still worse than priority agent
+After 1 milion training games our q-agent is still worse than priority agent. Stats that were used for this traing were:
+learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0 with exploration_decay=0.99999 and exploration_minimum=0.05.
+
+At this point I checked coverage and was shocked, the coverage of states that agent sees is 98.9% so the q-agent does not play randomly and thats why his score is so low but he knows the boards and is just doing bad moves.
+
+Another interesting thing is that pkl file with 2,5 milion entries in q table after 1 milion games is 96 MB file.
+
+Right now I will do new training with discount_factor = 0.99 and will compare the results.

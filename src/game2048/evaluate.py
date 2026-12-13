@@ -60,7 +60,7 @@ def evaluate(agent, iterations):
 
 def print_report(name, stats):
     
-    print(f"{name} stats")
+    print(f"{name} stats on {SIZE}x{SIZE} board:")
     print("Iterations: ",stats["games"])
     print("Avg score: ", stats["avg_score"])
     print("Max score: ", stats["max_score"])
