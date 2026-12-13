@@ -279,6 +279,10 @@ And as additional information training of 1 milion games is about 0,5h.
 
 After the training with gamma = 0.99 and visit based learning we got last 1000 games score of 383.8. so we already see quite big improvement of over 20%.
 
+![Chart](/results/q_3x3_g099_visits.png)
+
+<img src="/results/q_3x3_g099_visits.png" alt="Schemat" width="500">
+
 And here is the evalutaion:
 ```
 priority stats on 3x3 board:
@@ -298,4 +302,37 @@ Max tile:  128
 Evaluation time: 19.95 s, which gives 1.99 ms per game.
 ```
 
-Our Q-agent finally has beaten the priority agent.
+Our Q-agent finally has beaten the priority agent. The average score is 20% higher and agent started to "outlive" the priority one.
+
+Now I will run the training of another variation of our agent with visit based learning and gamma=0.95 to see how does the stats change, because earlier gamma didn't change much because higher gamma gives an agent "furter vision" and with less acurate Q's it did not give us much.
+
+And that is really interesting, since for gamma=0,95 the stats are even better:
+```
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  335.366
+Max score:  1176
+Avg moves:  46.3035
+Max tile:  128
+Evaluation time: 8.88 s, which gives 0.89 ms per game.
+
+Q-agent stats on 3x3 board:
+Iterations:  10000
+Avg score:  425.1224
+Max score:  1116
+Avg moves:  53.254
+Max tile:  128
+Evaluation time: 20.44 s, which gives 2.04 ms per game.
+```
+It is really interesting, because the conclusions I think are, because with higher gamma the model has longer vision it also causes more noise which is even higher in this type of game where we have really high randomness, because of random spawning tiles each move.
+
+Here are the statistics for current state:
+```
+γ	    α	    Avg score	Avg moves
+0.95	0.1	    315.3	    43.9
+0.99	0.1	    320.9	    44.3
+0.99	1/N	    408.7	    52.1
+0.95	1/N	    425.1	    53.3
+priority		335	        46.3
+```
+
