@@ -166,3 +166,43 @@ Priority agent stats
     Max tile:  128
     Evaluation time: 8.84 s, which gives 0.88 ms per game.
 ```
+
+Here are the full evaluation_q.py results:
+```
+Loaded Q table, entries: 1006779
+random stats
+Iterations:  10000
+Avg score:  179.4232
+Max score:  900
+Avg moves:  30.5268
+Max tile:  128
+Evaluation time: 5.88 s, which gives 0.59 ms per game.
+
+greedy stats
+Iterations:  10000
+Avg score:  245.3908
+Max score:  944
+Avg moves:  36.8827
+Max tile:  128
+Evaluation time: 8.56 s, which gives 0.86 ms per game.
+
+priority stats
+Iterations:  10000
+Avg score:  334.95
+Max score:  1280
+Avg moves:  46.2958
+Max tile:  128
+Evaluation time: 8.85 s, which gives 0.88 ms per game.
+
+Q-agent stats
+Iterations:  10000
+Avg score:  266.7408
+Max score:  952
+Avg moves:  39.1885
+Max tile:  128
+Evaluation time: 14.74 s, which gives 1.47 ms per game.
+```
+
+W can see that as we start Q-agent trained on 100 000 games is better than random and greedy agent but still much worse than priority agent.
+
+Now I will train Q-agent on 1 milion games and we will see the difference on evalutaion.

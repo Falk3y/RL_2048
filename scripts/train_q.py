@@ -36,8 +36,8 @@ def train(agent, env , n_episodes, log_every = 1000):
                 f"episode {episode:>6} | Average score (last {log_every}): {avg:8.1f} "
                 f"| epsilon: {agent.exploration_rate:.3f} | Q Entries: {len(agent.Q)}"
             )
-    agent.save("results/q_3x3.plk")
-    
+    agent.save("results/q_3x3.pkl")
+
     """
     plt.xlabel("Episodes")
     plt.ylabel("Q entries")
@@ -56,4 +56,4 @@ def train(agent, env , n_episodes, log_every = 1000):
 if __name__ == "__main__":
     env = Game2048Env(size=3)
     agent = QAgent(learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0)
-    train(agent, env, n_episodes=10_000)
+    train(agent, env, n_episodes=100_000)
