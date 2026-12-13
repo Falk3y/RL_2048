@@ -56,4 +56,4 @@ def train(agent, env , n_episodes, log_every = 1000):
 if __name__ == "__main__":
     env = Game2048Env(size=3)
     agent = QAgent(learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0)
-    train(agent, env, n_episodes=100_000)
+    train(agent, env, n_episodes=1_000_000)

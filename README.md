@@ -205,4 +205,46 @@ Evaluation time: 14.74 s, which gives 1.47 ms per game.
 
 W can see that as we start Q-agent trained on 100 000 games is better than random and greedy agent but still much worse than priority agent.
 
+Before further training interesting fact is that after 100 000 training games while exploration_rate (epsilon) was still on 0.368 average score for 1000 games was about 230. After creating a policy with epsilon = 0 (agent chooses only the best moves) Average score jumped to 266.7. I'm curious how this stats will change with bigger training for
+1 milion games.
+
 Now I will train Q-agent on 1 milion games and we will see the difference on evalutaion.
+
+Okay at the end of the training our average score was 307, with epsilon 0,05 and 2,46 milion of Q entires. Let's see how does it look at proper evaluation:
+
+```
+Loaded Q table, entries: 2462383
+random stats
+Iterations:  10000
+Avg score:  180.0132
+Max score:  900
+Avg moves:  30.584
+Max tile:  128
+Evaluation time: 6.03 s, which gives 0.60 ms per game.
+
+greedy stats
+Iterations:  10000
+Avg score:  246.0124
+Max score:  960
+Avg moves:  36.9229
+Max tile:  128
+Evaluation time: 8.74 s, which gives 0.87 ms per game.
+
+priority stats
+Iterations:  10000
+Avg score:  335.08
+Max score:  1092
+Avg moves:  46.3081
+Max tile:  128
+Evaluation time: 8.99 s, which gives 0.90 ms per game.
+
+Q-agent stats
+Iterations:  10000
+Avg score:  314.882
+Max score:  940
+Avg moves:  43.8417
+Max tile:  128
+Evaluation time: 16.70 s, which gives 1.67 ms per game.
+```
+
+After 1 milion training games our q-agent is still worse than priority agent
