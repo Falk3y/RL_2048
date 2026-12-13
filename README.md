@@ -255,3 +255,19 @@ At this point I checked coverage and was shocked, the coverage of states that ag
 Another interesting thing is that pkl file with 2,5 milion entries in q table after 1 milion games is 96 MB file.
 
 Right now I will do new training with discount_factor = 0.99 and will compare the results.
+
+Okay here are the results as previously at the end of the training our average score was 316, so we see a little improvement in score for changed gamma. Honestly I thought that the difference will be bigger, but lets see the output of evaluation:
+
+```
+Q-agent stats on 3x3 board:
+Iterations:  10000
+Avg score:  320.89
+Max score:  956
+Avg moves:  44.2846
+Max tile:  128
+Evaluation time: 17.05 s, which gives 1.70 ms per game.
+```
+The results are a little bit disapointing for me, we can see about 2% increase in the stats.
+
+For the next thing I will add how many times each stated occured and change the learning rate  depending of n (number of visits in this state).
+

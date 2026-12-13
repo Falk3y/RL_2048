@@ -27,7 +27,7 @@ def measure_coverage(agent, size, n_games=1000):
 
 if __name__ == "__main__":
 
-    agent = QAgent.load("results/q_3x3.pkl")
+    agent = QAgent.load("results/q_3x3_g099.pkl")
     print("Loaded Q table, entries:", len(agent.Q))
     q_policy = make_greedy_policy(agent)
 
