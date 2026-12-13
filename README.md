@@ -271,3 +271,4 @@ The results are a little bit disapointing for me, we can see about 2% increase i
 
 For the next thing I will add how many times each stated occured and change the learning rate  depending of n (number of visits in this state).
 
+alpha = max(1/N. min)

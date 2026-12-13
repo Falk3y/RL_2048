@@ -6,14 +6,20 @@ from game2048.env import state_to_key, Game2048Env, ACTIONS
 from game2048.game import legal_moves
 
 class QAgent:
-    def __init__(self, learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0):
+    def __init__(self, learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0,
+                 visit_based_lr=False, min_learning_rate=0.01):
         self.Q = defaultdict(float)
+        self.N = defaultdict(int)
         self.learning_rate = learning_rate          # alpha
         self.discount_factor = discount_factor      # gamma
         self.exploration_rate = exploration_rate    # epsilon
+        self.visit_based_lr = visit_based_lr        # True: alpha = max(1/N, min)
+        self.min_learning_rate = min_learning_rate
+
 
     def get_q(self, state, action):
         return self.Q.get((state_to_key(state), action), 0.0)
+
 
     def best_action(self, state, legal_actions):
         best_actions = []
@@ -27,28 +33,41 @@ class QAgent:
                 best_actions.append(action)
         return random.choice(best_actions)
 
+
     def best_value(self, state, legal_actions):
         if not legal_actions:
             return 0.0
         return max(self.get_q(state, action) for action in legal_actions)
 
+
     def update_q_value(self, state, action, reward, next_state, next_legal_actions, done):
-        if not done:
-            target = reward + self.discount_factor * self.best_value(next_state, next_legal_actions)
-        else:
+        if  done:
             target = reward
+        else:
+            target = reward + self.discount_factor * self.best_value(next_state, next_legal_actions)
+
+        key = (state_to_key(state), action)
+        self.N[key] += 1
+
+        if self.visit_based_lr:
+            alpha = max(1/self.N[key], self.min_learning_rate)
+        else:
+            alpha = self.learning_rate
 
         current_q = self.get_q(state, action)
-        new_q = current_q + self.learning_rate * (target - current_q)
-        self.Q[(state_to_key(state), action)] = new_q
+        new_q = current_q + alpha * (target - current_q)
+        self.Q[key] = new_q
+
 
     def act(self, state, legal_actions):
         if random.random() < self.exploration_rate:
             return random.choice(legal_actions)
         return self.best_action(state, legal_actions)
 
+
     def decay_exploration(self, decay=0.99999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
+
 
     def save(self, path):
         path = Path(path)
@@ -62,6 +81,7 @@ class QAgent:
         with open(path, "wb") as f:
             pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
 
+
     @classmethod
     def load(cls, path):
         with open(path, "rb") as f:
@@ -73,6 +93,7 @@ class QAgent:
         )
         agent.Q.update(data["Q"])
         return agent
+
 
 def make_greedy_policy(q_agent):
     def policy(board):
