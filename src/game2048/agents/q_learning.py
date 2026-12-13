@@ -1,4 +1,6 @@
 import random
+import pickle
+from pathlib import Path
 from collections import defaultdict
 from game2048.env import state_to_key #Game2048Env, ACTIONS
 
@@ -48,6 +50,29 @@ class QAgent:
     def decay_exploration(self, decay=0.99999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
 
+    def save(self, path):
+        path = Path(path)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        data = {
+            "Q": dict(self.Q),
+            "learning_rate": self.learning_rate,
+            "discount_factor": self.discount_factor,
+            "exploration_rate": self.exploration_rate,
+        }
+        with open(path, "wb") as f:
+            pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
+
+    @classmethod
+    def load(cls, path):
+        with open(path, "rb") as f:
+            data = pickle.load(f)
+        agent = cls(
+            learning_rate=data["learning_rate"],
+            discount_factor=data["discount_factor"],
+            exploration_rate=data["exploration_ratee"],
+        )
+        agent.Q.update(data["Q"])
+        return agent
 
 if __name__ == "__main__":
     agent = QAgent()
