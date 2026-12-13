@@ -272,3 +272,30 @@ The results are a little bit disapointing for me, we can see about 2% increase i
 For the next thing I will add how many times each stated occured and change the learning rate  depending of n (number of visits in this state).
 
 alpha = max(1/N. min)
+
+With constant alpha value starting from 0 each change changes Q by 10% and slowly moves from 0. We changed it to be incremental mean with minimal learning rate of 0.01 which we can describe as the average of 100 previous observation
+
+And as additional information training of 1 milion games is about 0,5h.
+
+After the training with gamma = 0.99 and visit based learning we got last 1000 games score of 383.8. so we already see quite big improvement of over 20%.
+
+And here is the evalutaion:
+```
+priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  334.2432
+Max score:  1092
+Avg moves:  46.2304
+Max tile:  128
+Evaluation time: 8.86 s, which gives 0.89 ms per game.
+
+Q-agent stats on 3x3 board:
+Iterations:  10000
+Avg score:  408.6836
+Max score:  980
+Avg moves:  52.055
+Max tile:  128
+Evaluation time: 19.95 s, which gives 1.99 ms per game.
+```
+
+Our Q-agent finally has beaten the priority agent.

@@ -74,9 +74,12 @@ class QAgent:
         path.parent.mkdir(parents=True, exist_ok=True)
         data = {
             "Q": dict(self.Q),
+            "N": dict(self.N),
             "learning_rate": self.learning_rate,
             "discount_factor": self.discount_factor,
             "exploration_rate": self.exploration_rate,
+            "visit_based_lr": self.visit_based_lr,
+            "min_learning_rate": self.min_learning_rate
         }
         with open(path, "wb") as f:
             pickle.dump(data, f, protocol=pickle.HIGHEST_PROTOCOL)
@@ -90,8 +93,11 @@ class QAgent:
             learning_rate=data["learning_rate"],
             discount_factor=data["discount_factor"],
             exploration_rate=data["exploration_rate"],
+            visit_based_lr=data["visit_based_lr"],
+            min_learning_rate=data["min_learning_rate"]
         )
         agent.Q.update(data["Q"])
+        agent.N.update(data.get("N", {}))
         return agent
 
 
