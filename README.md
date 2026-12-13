@@ -326,7 +326,10 @@ Evaluation time: 20.44 s, which gives 2.04 ms per game.
 ```
 It is really interesting, because the conclusions I think are, because with higher gamma the model has longer vision it also causes more noise which is even higher in this type of game where we have really high randomness, because of random spawning tiles each move.
 
-Here are the statistics for current state:
+Gamma=0.95 gives our model a visibility of around 20 moves which for 50 games average might be enough. And the training is still only for milion games so with bigger training gamma=0.99 may outperform gamma=0.95
+
+
+Here are the statistics for current state of trainig different configuration on milion games:
 ```
 γ	    α	    Avg score	Avg moves
 0.95	0.1	    315.3	    43.9
@@ -336,3 +339,34 @@ Here are the statistics for current state:
 priority		335	        46.3
 ```
 
+Now the last thing I want to do for this model configuration is to run one longer training (since both our avg values and q entries were growing) and see also how much value it gives.
+
+After 3 milion games average score was 470 and 3,73 milion Q entries and it was still growing. Lets check this on eval.
+```
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  337.3936
+Max score:  1172
+Avg moves:  46.5173
+Max tile:  128
+Evaluation time: 9.06 s, which gives 0.91 ms per game.
+
+Q-agent stats on 3x3 board:
+Iterations:  10000
+Avg score:  513.394
+Max score:  1252
+Avg moves:  59.8848
+Max tile:  128
+Evaluation time: 23.50 s, which gives 2.35 ms per game.
+```
+
+Avg score gain is another 20%.
+
+Next steps are:
+- Find the maximum I can achieve for this Q-learning configuration, by expanding the training games
+- Calculate max score for 3x3 board.
+- Add a metric to calculate how often model achieves certain tile value
+- With growing number of tests and models - I need to create a better way of storing models, evaluations and charts,
+- Change play_game to get rid of make_greedy_policy().
+
+With maximized value for QAgent
