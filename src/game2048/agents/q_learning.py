@@ -2,8 +2,8 @@ import random
 import pickle
 from pathlib import Path
 from collections import defaultdict
-from game2048.env import state_to_key, Game2048Env, ACTIONS
-from game2048.game import legal_moves
+from game2048.env import state_to_key, Game2048Env
+from game2048.game_logic import legal_moves
 
 class QAgent:
     def __init__(self, learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0,
@@ -65,6 +65,10 @@ class QAgent:
         return self.best_action(state, legal_actions)
 
 
+    def play(self, board):
+        return self.best_action(board, legal_moves(board))
+
+
     def decay_exploration(self, decay=0.99999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
 
@@ -99,13 +103,6 @@ class QAgent:
         agent.Q.update(data["Q"])
         agent.N.update(data.get("N", {}))
         return agent
-
-
-def make_greedy_policy(q_agent):
-    def policy(board):
-        legal = [i for i, d in enumerate(ACTIONS) if d in legal_moves(board)]
-        return ACTIONS[q_agent.best_action(board, legal)]
-    return policy
 
 
 if __name__ == "__main__":

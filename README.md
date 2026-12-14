@@ -572,3 +572,16 @@ Priority agent stats
     Max tile:  512
     Evaluation time: 6.00 s, which gives 6.00 ms per game.
 ```
+
+Oh yeah!! I randomly ran Q_agent_15M eval once more and I go 256 Max Tile !!!
+
+```
+Q-agent-15M stats on 3x3 board:
+Iterations:  10000
+Avg score:  816.2388
+Max score:  1760
+Avg moves:  81.8289
+Max tile:  256
+Percentage of 128: 67.02%
+Evaluation time: 18.16 s, which gives 1.82 ms per game.
+```

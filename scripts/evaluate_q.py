@@ -1,5 +1,5 @@
 from game2048.agents.agents import random_agent, greedy_agent, priority_agent
-from game2048.agents.q_learning import QAgent, make_greedy_policy
+from game2048.agents.q_learning import QAgent 
 from game2048.evaluate import evaluate, print_report
 from game2048.env import Game2048Env, state_to_key
 
@@ -26,28 +26,26 @@ def measure_coverage(agent, size, n_games=1000):
 
 
 if __name__ == "__main__":
-
-    agent = QAgent.load("results/q_3x3_g095_visits_5M.pkl")
+    agent = QAgent.load("results/q_3x3_basic/q_3x3_g095_visits_15M.pkl")
     print("Loaded Q table, entries:", len(agent.Q))
-    q_policy_5M = make_greedy_policy(agent)
+    q_agent_15M = agent.play
 
-    q_policy_3M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_3M.pkl"))
-
-    q_policy_1M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits.pkl"))
-    q_policy_7M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_7M.pkl"))
-    q_policy_10M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_10M.pkl"))
-    q_policy_15M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_15M.pkl"))
+    agent = QAgent.load("results/q_3x3_basic/q_3x3_g095_visits_10M.pkl")
+    print("Loaded Q table, entries:", len(agent.Q))
+    q_agent_10M = agent.play
 
     agents = {
 #        "Random": random_agent,
 #        "Greedy": greedy_agent,
         "Priority": priority_agent,
-        "Q-agent-1M": q_policy_1M,
-        "Q-agent-3M": q_policy_3M,
-        "Q-agent-5M": q_policy_5M,
-        "Q-agent-7M": q_policy_7M,
-        "Q-agent-10M": q_policy_10M,
-        "Q-agent-15M": q_policy_15M,
+        "Q-agent-10M": q_agent_10M,
+        "Q-agent-15M": q_agent_15M,
+        #"Q-agent-1M": q_policy_1M,
+        #"Q-agent-3M": q_policy_3M,
+        #"Q-agent-5M": q_policy_5M,
+        #"Q-agent-7M": q_policy_7M,
+        #"Q-agent-10M": q_policy_10M,
+        #"Q-agent-15M": q_policy_15M,
     }
     for name, a in agents.items():
         print_report(name, evaluate(a, N_GAMES))

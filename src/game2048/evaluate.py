@@ -1,19 +1,17 @@
 import time
 from collections import Counter
+from game2048.env import Game2048Env
 
-from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
-from game2048.board import new_board, spawn_tile
-from game2048.env import Game2048Env, ACTIONS
+from game2048.game_logic import move, legal_moves, new_board, spawn_tile, flip, rotate, SIZE, get_highest_tile
 
 
-def play_game(agent, size= SIZE):
+def play_game(agent, size=SIZE):
     env = Game2048Env(size = size)
     state = env.reset()
     done = False
     moves = 0
     while not done:
-        direction = agent(state)
-        action = ACTIONS.index(direction)
+        action = agent(state)
         state, reward, done = env.step(action)
         moves += 1
 

@@ -1,8 +1,8 @@
 import random
-from game2048.game import move ,legal_moves ,is_game_over, SIZE, get_highest_tile
-from game2048.board import new_board, spawn_tile
+from game2048.game_logic import move, legal_moves
 from game2048.evaluate import play_game
 
+UP, DOWN, LEFT, RIGHT = 0, 1, 2, 3
 
 def random_agent(board):
     legal_moves_list = legal_moves(board)
@@ -23,7 +23,7 @@ def greedy_agent(board):
 
 
 def priority_agent(board):
-    priority_list = ["down", "left", "right", "up"]
+    priority_list = [DOWN, LEFT, RIGHT, UP]
     legal = legal_moves(board)
     for direction in priority_list:
         if direction in legal:
