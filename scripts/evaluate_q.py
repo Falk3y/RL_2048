@@ -36,6 +36,7 @@ if __name__ == "__main__":
     q_policy_1M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits.pkl"))
     q_policy_7M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_7M.pkl"))
     q_policy_10M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_10M.pkl"))
+    q_policy_15M = make_greedy_policy(QAgent.load("results/q_3x3_g095_visits_15M.pkl"))
 
     agents = {
 #        "Random": random_agent,
@@ -46,9 +47,10 @@ if __name__ == "__main__":
         "Q-agent-5M": q_policy_5M,
         "Q-agent-7M": q_policy_7M,
         "Q-agent-10M": q_policy_10M,
+        "Q-agent-15M": q_policy_15M,
     }
     for name, a in agents.items():
         print_report(name, evaluate(a, N_GAMES))
         print()
 
-    #print(f"Coverage: {measure_coverage(agent, SIZE):.1%}")
+    print(f"Coverage: {measure_coverage(agent, SIZE):.1%}")

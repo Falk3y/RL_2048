@@ -523,3 +523,52 @@ We can see another 10% in average score with 3 milion more training games. We st
 I think today I will spend the last day running the basic Q-agent trainings and hopefully achieve 256 tile which was my goal.
 
 I will run another and hopefully last training to 15 mil games.
+
+Training start 626.8 avg score and 5,8 mil Q-entries.
+
+5 milion games trainig took another 2,5h with 6,6 mil Q-entries. Q tables grow around 100 entires per 1000 games at this moment.
+```
+Q-agent-7M stats on 3x3 board:
+Iterations:  10000
+Avg score:  652.7288
+Max score:  1252
+Avg moves:  69.8488
+Max tile:  128
+Percentage of 128: 42.71%
+Evaluation time: 27.92 s, which gives 2.79 ms per game.
+
+Q-agent-10M stats on 3x3 board:
+Iterations:  10000
+Avg score:  723.1504
+Max score:  1268
+Avg moves:  75.0467
+Max tile:  128
+Percentage of 128: 54.36%
+Evaluation time: 30.26 s, which gives 3.03 ms per game.
+
+Q-agent-15M stats on 3x3 board:
+Iterations:  10000
+Avg score:  810.5304
+Max score:  1556
+Avg moves:  81.4336
+Max tile:  128
+Percentage of 128: 65.95%
+Evaluation time: 32.40 s, which gives 3.24 ms per game.
+```
+
+Another 8% growth in average score, but I think we should go further since our bigger training does not teach me anything and it is just a matter of compute power. But it was really interesting to see how far the training go with contant upgrade in stats. I honestly did not expect it to be so far (and I still don't know where the ceiling is).
+
+I have really good database for monitoring upgrading the 3x3 agent, before I try training 4x4 model. In the current situation I cannot imagine it considering how compute heavy 3x3 board already is.
+
+The most interesting thing for me when I think about jumping from 3x3 board to 4x4 board is how much of a different game it is. On 3x3 board randominess is really big and it is really hard to achieve max tile of 256 even when I play on my phone. On the other hand the 4x4 board minimalise it and achieving 2048 is really easy. I personally currently have a game on 4x4 board with 32768 max tile and score of 678112 so later we will see if our agent could achieve that score.
+
+And I remind that this was the first test on priority agent on 4x4 board:
+```
+Priority agent stats
+    Iterations:  1000
+    Avg score:  2588.44
+    Max score:  7444
+    Avg moves:  228.674
+    Max tile:  512
+    Evaluation time: 6.00 s, which gives 6.00 ms per game.
+```
