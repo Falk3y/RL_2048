@@ -453,3 +453,73 @@ Evaluation time: 27.75 s, which gives 2.78 ms per game.
 ```
 
 We can see that the stats are still growing. Let's start another training to 10 milion games.
+
+Training start:
+Avg score - 571
+Q Entries - 5139301
+
+Training end:
+Avg score - 623
+Q entries - 5824033
+
+```
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  336.8032
+Max score:  1128
+Avg moves:  46.4471
+Max tile:  128
+Percentage of 128: 1.01%
+Evaluation time: 8.87 s, which gives 0.89 ms per game.
+
+Q-agent-1M stats on 3x3 board:
+Iterations:  10000
+Avg score:  427.88
+Max score:  1104
+Avg moves:  53.456
+Max tile:  128
+Percentage of 128: 5.59%
+Evaluation time: 42.31 s, which gives 4.23 ms per game.
+
+Q-agent-3M stats on 3x3 board:
+Iterations:  10000
+Avg score:  511.1232
+Max score:  1156
+Avg moves:  59.7531
+Max tile:  128
+Percentage of 128: 18.07%
+Evaluation time: 23.42 s, which gives 2.34 ms per game.
+
+Q-agent-5M stats on 3x3 board:
+Iterations:  10000
+Avg score:  589.9208
+Max score:  1212
+Avg moves:  65.3326
+Max tile:  128
+Percentage of 128: 32.35%
+Evaluation time: 26.08 s, which gives 2.61 ms per game.
+
+Q-agent-7M stats on 3x3 board:
+Iterations:  10000
+Avg score:  650.8532
+Max score:  1252
+Avg moves:  69.7262
+Max tile:  128
+Percentage of 128: 42.68%
+Evaluation time: 28.09 s, which gives 2.81 ms per game.
+
+Q-agent-10M stats on 3x3 board:
+Iterations:  10000
+Avg score:  725.9916
+Max score:  1268
+Avg moves:  75.2663
+Max tile:  128
+Percentage of 128: 54.62%
+Evaluation time: 30.70 s, which gives 3.07 ms per game.
+```
+
+We can see another 10% in average score with 3 milion more training games. We still did not manage to achieve 256 once, but the percentage of games with 128 tile grows nice as well.
+
+I think today I will spend the last day running the basic Q-agent trainings and hopefully achieve 256 tile which was my goal.
+
+I will run another and hopefully last training to 15 mil games.

@@ -61,9 +61,9 @@ if __name__ == "__main__":
 """
 if __name__ == "__main__":
     start = time.perf_counter()
-    agent = QAgent.load("results/q_3x3_g095_visits_7M.pkl")
+    agent = QAgent.load("results/q_3x3_g095_visits_10M.pkl")
     env = Game2048Env(size=3)
-    train(agent, env, n_episodes=3_000_000)
-    agent.save("results/q_3x3_g095_visits_10M.pkl")
+    train(agent, env, n_episodes=5_000_000)
+    agent.save("results/q_3x3_g095_visits_15M.pkl")
     elapsed = time.perf_counter() - start
-    print(f"Training time {elapsed*3600:.2f} h")
+    print(f"Training time {elapsed/3600:.2f} h")
