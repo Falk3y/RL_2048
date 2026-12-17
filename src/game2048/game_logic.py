@@ -6,6 +6,22 @@ SIZE = 3
 
 ACTIONS = [move_up, move_down, move_left, move_right]
 
+UP, DOWN, LEFT, RIGHT = 0, 1, 2, 3
+
+FLIP_MOVES = {
+    UP: UP,
+    DOWN: DOWN,
+    LEFT: RIGHT,
+    RIGHT: LEFT,
+}
+
+ROTATE_MOVES = {
+    UP: RIGHT,
+    DOWN: LEFT,
+    LEFT: UP,
+    RIGHT: DOWN,
+}
+
 
 def new_board(size):
     return [[0] * size for i in range(size)]
@@ -29,8 +45,16 @@ def rotate(board):
     return [list(row) for row in zip(*board[::-1])]
 
 
+def rotate_action(action):
+    return ROTATE_MOVES[action]
+
+
 def flip(board):
     return [row[::-1] for row in board]
+
+
+def flip_action(action):
+    return FLIP_MOVES[action]
 
 
 def move(board, action):
@@ -68,3 +92,26 @@ def get_highest_tile(board):
             highest_tile = tile
 
     return highest_tile
+
+
+if __name__ == "__main__":
+    board = new_board(3)
+    spawn_tile(board)
+    spawn_tile(board)
+    print_board(board)
+    print("Rotated board:")
+    board_r = rotate(board)
+    print_board(board_r)
+    print("Flipped board:")
+    board_f = flip(board)
+    print_board(board_f)
+    print()
+
+    action = LEFT
+    print(action)
+    print(rotate_action(action))
+    print(flip_action(action))
+
+    print_board(board)
+    board = move(rotate(board), rotate_action(action))
+    print_board(board)
