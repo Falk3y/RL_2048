@@ -68,6 +68,7 @@ def evaluate(agent, iterations):
     highest_tiles = []
     moves = []
     number_of_128 = 0
+    number_of_256 = 0
     start = time.perf_counter()
 
     for i in range(iterations):
@@ -76,6 +77,8 @@ def evaluate(agent, iterations):
         highest_tiles.append(highest_tile)
         if highest_tile == 128:
             number_of_128 += 1
+        elif highest_tile == 256:
+            number_of_256 += 1
         moves.append(move)
     elapsed = time.perf_counter() - start
 
@@ -88,6 +91,7 @@ def evaluate(agent, iterations):
         "time_per_game": elapsed / iterations,
         "max_tile": get_max(highest_tiles),
         "Percent of 128": number_of_128 / iterations * 100,
+        "Percent of 256": number_of_256 / iterations * 100,
     }
 
 
@@ -100,6 +104,7 @@ def print_report(name, stats):
     print("Avg moves: ", stats["avg_moves"])
     print("Max tile: ", stats["max_tile"])
     print(f"Percentage of 128: {stats["Percent of 128"]:.2f}%"), 
+    print(f"Percentage of 256: {stats["Percent of 256"]:.2f}%"),
     print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
 
 

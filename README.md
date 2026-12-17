@@ -630,6 +630,38 @@ The Afterstats agent trainig is almost twice as long as QAgent.
 
 Since Afterstate agent has less noise we can try setting higher discount factora (gamma) and see the difference.
 
+3M games:
+```
+Loaded V table, entries: 1654647
+
+Afterstates-3M stats on 3x3 board:
+Iterations:  10000
+Avg score:  1132.2412
+Max score:  2240
+Avg moves:  103.8328
+Max tile:  256
+Percentage of 128: 71.20%
+Percentage of 256: 12.99%
+Evaluation time: 27.67 s, which gives 2.77 ms per game.
+```
+
+5M games training:
+```
+Loaded V table, entries: 2057906
+
+Afterstates-5M stats on 3x3 board:
+Iterations:  10000
+Avg score:  1563.2652
+Max score:  2356
+Avg moves:  129.4858
+Max tile:  256
+Percentage of 128: 37.39%
+Percentage of 256: 52.36%
+Evaluation time: 37.86 s, which gives 3.79 ms per game.
+```
+
+
+
 ## Agent stats (3x3, 10 000 games evaluation, ε=0)
 | Agent        | Training| γ    | α        | Avg score | Avg moves | % games 128  |
 |--------------|---------|------|----------|-----------|-----------|--------------|
@@ -640,3 +672,6 @@ Since Afterstate agent has less noise we can try setting higher discount factora
 | Q            | 15M     | 0.95 | 1/N      | ~813      | 81.6      | ~66%         |
 | Afterstates  | 1M      | 0.95 | 1/N      | ~731      | 76.8      | ~46%         |
 | Afterstates  | 1M      | 0.99 | 1/N      | ~761      | 78.6      | ~53%         |
+| Afterstates  | 3M      | 0.99 | 1/N      | ~1132     | 103.8     | ~71%         |
+| Afterstates  | 5M      | 0.99 | 1/N      | ~1563     | 129.4     | 52% of 256   |
+
