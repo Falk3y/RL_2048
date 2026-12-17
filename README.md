@@ -587,3 +587,56 @@ Evaluation time: 18.16 s, which gives 1.82 ms per game.
 ```
 
 At this moment I think it is a good time to train another model. Next at my list is afterstates agent which I think is perfect in this scenerio, considering the amount of randominess the game have.
+
+
+I started first training of Afterstates model on 1 milion games. For the first run I set exploration decay very high 0.99999 the same I used for training QAgent.
+
+After 1 milion training games for Afterstates agent here are the results:
+```
+Loaded Q table, entries: 2472932
+Loaded V table, entries: 1154819
+
+Priority stats on 3x3 board:
+Iterations:  10000
+Avg score:  337.0668
+Max score:  1156
+Avg moves:  46.4889
+Max tile:  128
+Percentage of 128: 1.00%
+Evaluation time: 8.97 s, which gives 0.90 ms per game.
+
+Q-agent-1M stats on 3x3 board:
+Iterations:  10000
+Avg score:  414.684
+Max score:  1128
+Avg moves:  52.6867
+Max tile:  128
+Percentage of 128: 2.17%
+Evaluation time: 12.34 s, which gives 1.23 ms per game.
+
+Afterstates-1M stats on 3x3 board:
+Iterations:  10000
+Avg score:  731.4044
+Max score:  1272
+Avg moves:  76.8096
+Max tile:  128
+Percentage of 128: 46.07%
+Evaluation time: 20.13 s, which gives 2.01 ms per game.
+```
+
+We can see that Afterstates agent on 1 mln training games is almost as good as QAgent with 15 milion trainig. 
+
+The Afterstats agent trainig is almost twice as long as QAgent.
+
+Since Afterstate agent has less noise we can try setting higher discount factora (gamma) and see the difference.
+
+## Agent stats (3x3, 10 000 games evaluation, ε=0)
+| Agent        | Training| γ    | α        | Avg score | Avg moves | % games 128  |
+|--------------|---------|------|----------|-----------|-----------|--------------|
+| Priority     | –       | –    | –        | 335       | 46.3      | ~1%          |
+| Q            | 1M      | 0.99 | 0.1      | 320.9     | 44.3      | –            |
+| Q            | 1M      | 0.95 | 1/N      | 425.1     | 53.3      | ~5%          |
+| Q            | 5M      | 0.95 | 1/N      | ~590      | 65.3      | ~32%         |
+| Q            | 15M     | 0.95 | 1/N      | ~813      | 81.6      | ~66%         |
+| Afterstates  | 1M      | 0.95 | 1/N      | ~731      | 76.8      | ~46%         |
+| Afterstates  | 1M      | 0.99 | 1/N      | ~761      | 78.6      | ~53%         |

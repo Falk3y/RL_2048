@@ -49,7 +49,7 @@ class AfterstatesAgent:
         return action
 
 
-    def decay_exploration(self, decay=0.999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
+    def decay_exploration(self, decay=0.99999, minimum=0.05):     # default decay = 0.999, minimum = 0.05
         self.exploration_rate = max(minimum, self.exploration_rate * decay)
 
 

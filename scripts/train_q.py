@@ -51,13 +51,16 @@ def train(agent, env , n_episodes, log_every = 1000):
 
     return scores
 
-"""
+
 if __name__ == "__main__":
+    start = time.perf_counter()
     env = Game2048Env(size=3)
     agent = QAgent(learning_rate=0.1, discount_factor=0.95, exploration_rate=1.0,
                    visit_based_lr=True, min_learning_rate=0.01)
     train(agent, env, n_episodes=1_000_000)
-    agent.save("results/q_3x3_g095_visits.pkl")
+    agent.save("results/q_3x3_basic/q_1M.pkl")
+    elapsed = time.perf_counter() - start
+    print(f"Training time {elapsed/3600:.2f} h")
 """
 if __name__ == "__main__":
     start = time.perf_counter()
@@ -67,3 +70,4 @@ if __name__ == "__main__":
     agent.save("results/q_3x3_g095_visits_15M.pkl")
     elapsed = time.perf_counter() - start
     print(f"Training time {elapsed/3600:.2f} h")
+"""

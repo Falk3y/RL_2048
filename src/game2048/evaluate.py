@@ -1,9 +1,16 @@
-import time
+import time, csv, os
+from datetime import datetime
+from pathlib import Path
 from collections import Counter
 from game2048.env import Game2048Env
 
 from game2048.game_logic import move, legal_moves, new_board, spawn_tile, flip, rotate, SIZE, get_highest_tile
 
+PROJECT_ROOT = Path(__file__).resolve().parents[2]
+RESULTS_CSV = PROJECT_ROOT / "results" / "results.csv"
+
+RESULT_FIELDS = ["date", "model", "board", "games",
+                 "avg_score", "avg_moves", "max_tile", "pct_128"]
 
 def play_game(agent, size=SIZE):
     env = Game2048Env(size = size)
@@ -33,6 +40,28 @@ def get_max(values):
             max = i
     return max
 
+def log_result(model, size, stats, path=RESULTS_CSV):
+    row = {
+        "date": datetime.now().strftime("%Y-%m-%d %H:%M"),
+        "model": model,
+        "board": f"{size}x{size}",
+        "games": stats["games"],
+        "avg_score": round(stats["avg_score"], 1),
+        "avg_moves": round(stats["avg_moves"], 1),
+        "max_tile": stats["max_tile"],
+        "pct_128": round(stats["Percent of 128"], 4),
+#        "time_per_game": round(stats["time_per_game"], 1),
+    }
+
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    new_file = not path.exists()
+
+    with open(path, "a", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=RESULT_FIELDS)
+        if new_file:
+            writer.writeheader()
+        writer.writerow(row)
 
 def evaluate(agent, iterations):
     scores = []
@@ -72,6 +101,8 @@ def print_report(name, stats):
     print("Max tile: ", stats["max_tile"])
     print(f"Percentage of 128: {stats["Percent of 128"]:.2f}%"), 
     print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
+
+
 
 
 '''
