@@ -585,3 +585,5 @@ Max tile:  256
 Percentage of 128: 67.02%
 Evaluation time: 18.16 s, which gives 1.82 ms per game.
 ```
+
+At this moment I think it is a good time to train another model. Next at my list is afterstates agent which I think is perfect in this scenerio, considering the amount of randominess the game have.
