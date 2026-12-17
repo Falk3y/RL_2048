@@ -39,8 +39,22 @@ class Game2048Env:
 
         return self._get_state(), reward, self.done
 
+
 def state_to_key(board):
     return tuple(tuple(row) for row in board)
+
+def all_versions(board):
+    versions = []
+    b = board
+    for i in range(4):
+        versions.append(b)
+        versions.append(flip(b))
+        b = rotate(b)
+    return versions
+
+
+def canonical_key(board):
+    return min(state_to_key(b) for b in all_versions(board))
 
 
 if __name__ == "__main__":

@@ -31,9 +31,9 @@ if __name__ == "__main__":
     #print("Loaded Q table, entries:", len(agent.Q))
     #q_agent_1M = agent.play
 
-    agent = AfterstatesAgent.load("results/3x3_afterstates/AS_5M_g099.pkl")
+    agent = AfterstatesAgent.load("results/3x3_afterstates/AS_1M_g099_canon.pkl")
     print("Loaded V table, entries:", len(agent.V))
-    afterstates_5M = agent.play
+    afterstates_1M_canon = agent.play
     print()
 
     agents = {
@@ -41,7 +41,7 @@ if __name__ == "__main__":
 #        "Greedy": greedy_agent,
         #"Priority": priority_agent,
         #"Q-agent-1M": q_agent_1M,
-        "Afterstates-5M": afterstates_5M,
+        "Afterstates-1M_canonM": afterstates_1M_canon,
         #"Q-agent-1M": q_policy_1M,
         #"Q-agent-3M": q_policy_3M,
         #"Q-agent-5M": q_policy_5M,

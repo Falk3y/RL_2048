@@ -1,4 +1,4 @@
-from game2048.env import Game2048Env
+from game2048.env import Game2048Env, canonical_key
 from game2048.agents.afterstates import AfterstatesAgent
 import matplotlib.pyplot as plt
 import time
@@ -66,10 +66,10 @@ if __name__ == "__main__":
 """
 if __name__ == "__main__":
     start = time.perf_counter()
-    agent = AfterstatesAgent.load("results/3x3_afterstates/AS_3M_g099.pkl")
-    #agent = AfterstatesAgent(discount_factor=0.99)
+    #agent = AfterstatesAgent.load("results/3x3_afterstates/AS_3M_g099.pkl")
+    agent = AfterstatesAgent(discount_factor=0.99)
     env = Game2048Env(size=3)
-    train(agent, env, n_episodes=2_000_000)
-    agent.save("results/3x3_afterstates/AS_5M_g099.pkl")
+    train(agent, env, n_episodes=1_000_000)
+    agent.save("results/3x3_afterstates/AS_1M_g099_canon.pkl")
     elapsed = time.perf_counter() - start
     print(f"Training time {elapsed/3600:.2f} h")

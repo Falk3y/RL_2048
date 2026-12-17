@@ -56,6 +56,20 @@ def flip(board):
 def flip_action(action):
     return FLIP_MOVES[action]
 
+"""
+def all_versions(board):
+    versions = []
+    b = board
+    for i in range(4):
+        versions.append(b)
+        versions.append(flip(b))
+        b = rotate(b)
+    return versions
+
+
+def canonical_key(board):
+    return min(state_to_key(b) for b in all_versions(board))
+"""
 
 def move(board, action):
     return ACTIONS[action](board)

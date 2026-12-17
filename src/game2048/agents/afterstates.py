@@ -2,7 +2,7 @@ import random
 import pickle
 from pathlib import Path
 from collections import defaultdict
-from game2048.env import state_to_key, Game2048Env
+from game2048.env import Game2048Env, canonical_key
 from game2048.game_logic import legal_moves, move
 
 class AfterstatesAgent:
@@ -15,7 +15,7 @@ class AfterstatesAgent:
 
 
     def get_v(self, after):
-        return self.V.get((state_to_key(after)), 0.0)
+        return self.V.get((canonical_key(after)), 0.0)
 
     def best_move(self, board, legal_actions):
         options = []
@@ -37,7 +37,7 @@ class AfterstatesAgent:
         return action, after
 
     def update(self, after, target):
-        key = state_to_key(after)
+        key = canonical_key(after)
         self.N[key] += 1
         alpha = max(1/self.N[key], self.min_learning_rate)
         current = self.V.get(key, 0.0)
@@ -83,8 +83,8 @@ class AfterstatesAgent:
 
 if __name__ == "__main__":
     agent = AfterstatesAgent(discount_factor=0.99, exploration_rate=0.3)
-    agent.V[(state_to_key([[2, 0], [0, 2]]), 1)] = 3.5
-    agent.V[(state_to_key([[4, 2], [0, 0]]), 3)] = -1.25
+    agent.V[(canonical_key([[2, 0], [0, 2]]), 1)] = 3.5
+    agent.V[(canonical_key([[4, 2], [0, 0]]), 3)] = -1.25
 
     agent.save("results/test_q.pkl")
     loaded = AfterstatesAgent.load("results/test_q.pkl")

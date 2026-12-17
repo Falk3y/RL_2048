@@ -1,5 +1,5 @@
 import random
-from game2048.env import Game2048Env, state_to_key, ACTIONS
+from game2048.env import Game2048Env, state_to_key
 
 
 
@@ -18,15 +18,15 @@ def count_states(size, n_games):
             state = state_to_key(state)
             seen.add(state)
 
-        if game in (10, 100, 1_000, 10_000):
+        if game in (10, 100, 1_000, 10_000, 100_000):
             print(f"{size}x{size} | after {game:>6} games: {len(seen):>9} different states")
 
 
 
 
 if __name__ == "__main__":
-    for size in (2, 3, 4):
-        count_states(size, 10_000)
+    for size in ( 3, 4):
+        count_states(size, 1_000_000)
         print()
 
 

@@ -660,7 +660,23 @@ Percentage of 256: 52.36%
 Evaluation time: 37.86 s, which gives 3.79 ms per game.
 ```
 
+At this point I think we are done grinding on 3x3 board, since the training of Afterstates agent takes much more time. I am very surprised by the values we were able to receive.
+Before going further to 4x4 board I need to optimize the training on 3x3 board as much as i can.
 
+First thing was to create a canonical form of the board, which ables to write 8 boards at the same time.
+```
+Loaded V table, entries: 289090
+
+Afterstates-1M-canon stats on 3x3 board:
+Iterations:  10000
+Avg score:  1138.1496
+Max score:  2148
+Avg moves:  107.3973
+Max tile:  256
+Percentage of 128: 90.25%
+Percentage of 256: 1.58%
+Evaluation time: 39.71 s, which gives 3.97 ms per game.
+```
 
 ## Agent stats (3x3, 10 000 games evaluation, ε=0)
 | Agent        | Training| γ    | α        | Avg score | Avg moves | % games 128  |
@@ -674,4 +690,6 @@ Evaluation time: 37.86 s, which gives 3.79 ms per game.
 | Afterstates  | 1M      | 0.99 | 1/N      | ~761      | 78.6      | ~53%         |
 | Afterstates  | 3M      | 0.99 | 1/N      | ~1132     | 103.8     | ~71%         |
 | Afterstates  | 5M      | 0.99 | 1/N      | ~1563     | 129.4     | 52% of 256   |
+| AS with canon| 1M      | 0.99 | 1/N      | ~1138     | 107.4     | 90%          |
+
 
