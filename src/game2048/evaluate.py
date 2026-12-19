@@ -89,6 +89,7 @@ def evaluate(agent, iterations):
         "avg_moves": calculate_mean(moves),
         "time": elapsed,
         "time_per_game": elapsed / iterations,
+        "time_per_move": elapsed / sum(moves),
         "max_tile": get_max(highest_tiles),
         "Percent of 128": number_of_128 / iterations * 100,
         "Percent of 256": number_of_256 / iterations * 100,
@@ -102,10 +103,11 @@ def print_report(name, stats):
     print("Avg score: ", stats["avg_score"])
     print("Max score: ", stats["max_score"])
     print("Avg moves: ", stats["avg_moves"])
-    print("Max tile: ", stats["max_tile"])
+    print(f"Time per move: {(stats["time_per_move"] * 100_000):2f} us")
+    print(f"Max tile: ", stats["max_tile"])
     print(f"Percentage of 128: {stats["Percent of 128"]:.2f}%"), 
     print(f"Percentage of 256: {stats["Percent of 256"]:.2f}%"),
-    print(f"Evaluation time: {stats["time"]:.2f} s, which gives {stats["time_per_game"] * 1000:.2f} ms per game.")
+    print(f"Evaluation time: {stats["time"]:.2f} s")
 
 
 

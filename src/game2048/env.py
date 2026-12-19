@@ -1,4 +1,4 @@
-
+from functools import lru_cache
 from game2048.game_logic import move, legal_moves, new_board, spawn_tile, flip, rotate
 
 
@@ -15,6 +15,7 @@ class Game2048Env:
         spawn_tile(self.board)
         self.score = 0
         self.done = False
+        self._legal = legal_moves(self.board)
         return self._get_state()
 
     def _get_state(self):
@@ -22,20 +23,21 @@ class Game2048Env:
 
 
     def legal_actions(self):
-        return legal_moves(self.board)
+        return self._legal
 
 
     def step(self, action):
         if self.done:
             raise RuntimeError("Game over. Run reset().")
 
-        if action not in self.legal_actions():
+        if action not in self._legal:
             raise ValueError(f"Illegal move: {action}")
 
         self.board, reward = move(self.board, action)
         spawn_tile(self.board)
         self.score += reward
-        self.done = len(self.legal_actions()) == 0
+        self._legal = legal_moves(self.board)
+        self.done = not self._legal
 
         return self._get_state(), reward, self.done
 
@@ -53,8 +55,15 @@ def all_versions(board):
     return versions
 
 
-def canonical_key(board):
+
+@lru_cache(maxsize=2_000_000)
+def _canonical_from_key(key):
+    board = [list(row) for row in key]
     return min(state_to_key(b) for b in all_versions(board))
+
+
+def canonical_key(board):
+    return _canonical_from_key(state_to_key(board))
 
 
 if __name__ == "__main__":

@@ -17,6 +17,7 @@ class AfterstatesAgent:
     def get_v(self, after):
         return self.V.get((canonical_key(after)), 0.0)
 
+
     def best_move(self, board, legal_actions):
         options = []
         for action in legal_actions:

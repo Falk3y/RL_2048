@@ -41,7 +41,7 @@ if __name__ == "__main__":
 #        "Greedy": greedy_agent,
         #"Priority": priority_agent,
         #"Q-agent-1M": q_agent_1M,
-        "Afterstates-1M_canonM": afterstates_1M_canon,
+        "Afterstates-1M_canon": afterstates_1M_canon,
         #"Q-agent-1M": q_policy_1M,
         #"Q-agent-3M": q_policy_3M,
         #"Q-agent-5M": q_policy_5M,
@@ -52,5 +52,5 @@ if __name__ == "__main__":
     for name, a in agents.items():
         stats = evaluate(a, N_GAMES)
         print_report(name, stats)
-        log_result(name, SIZE, stats)
+        #log_result(name, SIZE, stats)
         print()
